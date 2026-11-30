@@ -1,7 +1,7 @@
 <h1 align="center">
   <br>
   <a>
-  <img src="assets/logo.svg" alt="LAZ — MANDY Optimized Build" width="200">
+  <img src="![alt text](image.png)" alt="LAZ — MANDY Optimized Build" width="200">
 </a>
 
   <br>
@@ -51,12 +51,9 @@ game's shaders itself: you need neither the large shader and asset build nor the
 > and nothing goes online. Everything it creates (translated shaders, caches, extracted assets and your saves) comes
 > from your game and stays on your PC. Never share those files.
 
-> [!NOTE]
-> **This is a continuation of [NotRexed's Leonida project](https://github.com/ProjectLeonida/Leonida).** The original
-> author has left the project, and development continues here with its full commit history. Credit for the work up to
-> that point belongs to NotRexed and the contributors listed in the history.
 
-Discord: https://discord.gg/ETf4qj5acN · Telegram: https://t.me/mandyport
+
+
 
 <a id="project-status"></a>
 
@@ -81,7 +78,7 @@ On 2026-11-27 the same spot measured 12 to 13 frames a second, and `main` of tha
 
 ## LAZ Optimizations
 
-**LAZ — MANDY Optimized Build** includes the following optimizations over the base Leonida runtime:
+**LAZ ** includes the following optimizations over the base Leonida runtime:
 
 ### Default Settings (Optimized for Performance)
 - **Series S profile by default** (`-SeriesS`): 720p rendered, DLSS Quality upscaled to 1080p — significantly faster than Series X
@@ -103,18 +100,11 @@ On 2026-11-27 the same spot measured 12 to 13 frames a second, and `main` of tha
 - **Opt-level 3** with debug info stripped
 - **Per-crate overrides** for hottest paths (`leonida-gpu`, `leonida-shader`, `leonida-pipeline`, `leonida-loader`, `leonida-hle`)
 
-### LAZ Branding
-- Executable: `laz.exe` (built to `target/laz/`)
-- Window title: "LAZ — MANDY Optimized Build"
-- Log prefix: `[LAZ]`
-- Cache directory: `%LOCALAPPDATA%\LAZ\d3d12`
-- Launcher title: "LAZ Launcher"
-- Launch script: `scripts/play-laz.ps1`
-- Build script: `scripts/build-laz.ps1`
+
 
 ### Starting LAZ (Optimized Path)
 
-1. Download this repository: `git clone https://github.com/mircealaz/LAZport-gtaVI` (or the ZIP).
+1. Download the ZIP.
 2. **NVIDIA cards:** double-click `d3d12\Get-NVIDIA-DLSS.cmd` once. It fetches the few NVIDIA files DLSS and frame
    generation need (about 70 MB, from NVIDIA's own GitHub) into `d3d12\nvidia-sdk\`. Without them the game runs
    all the same, without DLSS and frame generation.
