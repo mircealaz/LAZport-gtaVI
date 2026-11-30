@@ -1,7 +1,7 @@
 <h1 align="center">
   <br>
   <a>
-  <img src="https://chatgpt.com/s/m_6b0dc6a4750c8191b30a5e2cf0df1381" alt="LAZ" width="200">
+  <img src="Neon Vice City Collage Poster.png" alt="LAZ" width="200">
 </a>
 
   <br>
