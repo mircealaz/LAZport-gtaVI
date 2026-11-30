@@ -114,7 +114,7 @@ On 2026-11-27 the same spot measured 12 to 13 frames a second, and `main` of tha
 
 ### Starting LAZ (Optimized Path)
 
-1. Download this repository: `git clone https://github.com/ProjectLeonida/mandy` (or the ZIP).
+1. Download this repository: `git clone https://github.com/mircealaz/LAZport-gtaVI` (or the ZIP).
 2. **NVIDIA cards:** double-click `d3d12\Get-NVIDIA-DLSS.cmd` once. It fetches the few NVIDIA files DLSS and frame
    generation need (about 70 MB, from NVIDIA's own GitHub) into `d3d12\nvidia-sdk\`. Without them the game runs
    all the same, without DLSS and frame generation.
@@ -146,7 +146,7 @@ game starts (longer the first time, seconds after). The caches and your saves ar
 
 ### Starting it
 
-1. Download this repository: `git clone https://github.com/ProjectLeonida/mandy` (or the ZIP).
+1. Download this repository: `git clone https://github.com/mircealaz/LAZport-gtaVI` (or the ZIP).
 2. **NVIDIA cards:** double-click `d3d12\Get-NVIDIA-DLSS.cmd` once. It fetches the few NVIDIA files DLSS and frame
    generation need (about 70 MB, from NVIDIA's own GitHub) into `d3d12\nvidia-sdk\`. Without them the game runs
    all the same, without DLSS and frame generation.
@@ -280,35 +280,4 @@ The biggest open pieces:
 Read [CONTRIBUTING.md](CONTRIBUTING.md) first: work is claimed before a pull request is opened. Never attach game
 files, extracted assets, generated shaders or logs that quote them to issues or pull requests.
 
-## Credits
 
-- [Leonida](https://github.com/ItsNotRexed/Leonida) by NotRexed and contributors: the original project, which this
-  repository continues.
-- The Direct3D 12 runtime is a tree of other people's work: [VIctory](https://github.com/Marvisak/VIctory) by
-  Marvisak and its contributors (the loader, the runtime services, the Direct3D 12 back end and the shader
-  recompiler), [trustno1-coder/VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA),
-  [avatarmanz/VIctory-7900XTX](https://github.com/avatarmanz/VIctory-7900XTX),
-  [fxceless/victory-fork](https://github.com/fxceless/victory-fork), [DexNom/VIctory](https://github.com/DexNom/VIctory),
-  [Belobug/VIctory-Belobug-AMD](https://github.com/Belobug/VIctory-Belobug-AMD), the cool_fox renderer, and more;
-  [d3d12/README.md](d3d12/README.md#credits) lists them, and every commit taken from elsewhere names the commit and
-  its author.
-- Aki-Developer: `aki-gta6/aki-runtime` (GPL-3.0), a sister port shared with the project; what was taken from it is
-  listed in [d3d12/README.md](d3d12/README.md) and each commit names the `aki-runtime` commit it is from.
-- [rpf9-explorer](https://github.com/breadbbbb/rpf9-explorer) by breadbbbb: the RPF9 model, texture-pool and AWC
-  decoders used by `tools/rpf9dump` (git submodule).
-- [Mesa](https://gitlab.freedesktop.org/mesa/mesa) (MIT): the GFX10 resource-descriptor layout
-  (`tools/gfx10_formats.json`) and the ACO/RADV rules used as reference for 16-bit results and shader system registers.
-- [libHttpClient](https://github.com/microsoft/libHttpClient) (MIT) by Microsoft: the XTaskQueue/XAsync implementation
-  in `third_party/xtaskqueue`, used by the offline `xgameruntime` shim.
-- [LLVM](https://llvm.org/): the AMDGPU disassembler. [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools):
-  assembly and validation.
-- NVIDIA's DLSS and Streamline files are fetched from NVIDIA's own repositories by `d3d12\Get-NVIDIA-DLSS.cmd`, under
-  NVIDIA's licences; this repository does not carry them.
-- Logo: ["Grand Theft Auto VI" icon by SlyDevil](https://www.steamgriddb.com/icon/122618) on SteamGridDB.
-
-Grand Theft Auto and all related names are trademarks of their owners. This project is not affiliated with or
-endorsed by them.
-
-## License
-
-GPLv3 (or any later version). See [LICENSE](LICENSE). Third-party code keeps its own license.
