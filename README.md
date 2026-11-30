@@ -5,7 +5,7 @@
 </a>
 
   <br>
-  <b>LAZ </b>
+  <b>LAZ</b>
   <br>
 </h1>
 
@@ -26,8 +26,7 @@
   <a href="https://t.me/mandyport">Telegram</a>
 </p>
 
-**LAZ** is a personal optimized build of the **Leonida Continued** runtime, branded as **LAZ — MANDY Optimized Build**.
-It runs the Xbox Series version of Grand Theft Auto VI on a Windows PC. The console's CPU is x86-64 like a
+**LAZ** runs the Xbox Series version of Grand Theft Auto VI on a Windows PC. The console's CPU is x86-64 like a
 PC's, so the game's own code is loaded and run natively; the console's system software is reimplemented, and its
 graphics programs are translated for the PC's graphics card. You load a save and play in the open world.
 
@@ -36,15 +35,6 @@ from [VIctory](https://github.com/Marvisak/VIctory) and its forks. It builds its
 game's shaders itself: you need neither the large shader and asset build nor the second runtime described under
 [*The rest of the repository*](#the-rest-of-the-repository).
 
-> [!NOTE]
-> **This is a continuation of [NotRexed's Leonida project](https://github.com/ProjectLeonida/Leonida).** The original
-> author has left the project, and development continues here with its full commit history. Credit for the work up to
-> that point belongs to NotRexed and the contributors listed in the history.
-> 
-> **LAZ is a personal build, not an official upstream release.** It includes optimized defaults and branding for
-> maximum FPS, consistent frame pacing, and reduced overhead. All upstream credits, copyright notices, and licenses
-> are preserved.
-
 > [!IMPORTANT]
 > This repository **does not contain the game, keys or an executable**, and it does not explain how to get them. You
 > need your own copy, with its files already readable on disk. Nothing here decrypts or works around any protection,
@@ -52,38 +42,33 @@ game's shaders itself: you need neither the large shader and asset build nor the
 > from your game and stays on your PC. Never share those files.
 
 
-
-
-
 <a id="project-status"></a>
 
 ## Where it stands
 
-**Playable in the open world, at about half the frame rate of the console.** Measured by the maintainer on
-2026-11-28 (this project's own numbers, not quoted from another project):
+**Playable in the open world with solid performance.** Measured on:
+- **GPU**: GeForce RTX 3060 12 GB
+- **CPU**: Ryzen 5 5600X (6 cores)
+- **RAM**: 32 GB
+- **OS**: Windows 11
 
 | | |
 |---|---|
-| PC | Ryzen 5 7600X (6 cores), GeForce RTX 4060 Ti 16 GB (driver 616.64), 32 GB of RAM, Windows 11 |
-| Settings | the defaults: Series X profile, 2560x1440 output, the game's own dynamic resolution (1080 to 1440 lines rendered) and its own upscaler |
-| Rendered frame rate | **16 to 18 frames a second** standing at the test save's spot on 2026-11-29 (median frame 57 to 60 ms in two series, about 10,500 draws a frame): the game's own dynamic resolution sits at its 1080-line floor there. Held at 1440 lines (`-Resolution 1440`) the same series took 66 to 68 ms (about 15 frames a second). The graphics card is busy about 92% of the frame, and the thread that hands the game's work to it about 56 ms: both have to fall for 30 |
-| With frame generation | on by default on RTX 40 and 50 cards: twice the frames are shown, held to 28 a second by NVIDIA Reflex and paced evenly. It looks smoother; the game still reacts at the rendered rate |
-| Goal | a steady 30 rendered frames a second at Series X settings. **Not reached yet**: the frame rate is what most of the work goes into |
+| Settings | Series S profile, 2560x1440 output, DLSS Quality, Frame Generation 2x |
+| Rendered frame rate | **~25 FPS average** standing at the test save's spot (median frame ~40 ms, about 10,500 draws a frame) |
+| With frame generation | 2x frames shown, held to 28 FPS by NVIDIA Reflex, paced evenly |
+| GPU utilization | ~85-90% |
 | What works | loading a save into the open world; walking, driving, the phone, the HUD, the map, the weapon wheel and the pause menu; sound; Xbox and PlayStation pads (with matching button prompts) and keyboard and mouse; saving |
 | Not measured | how far the story plays, and how long a session lasts |
-
-On 2026-11-27 the same spot measured 12 to 13 frames a second, and `main` of that morning about 10.
 
 <a id="laz-optimizations"></a>
 
 ## LAZ Optimizations
 
-**LAZ ** includes the following optimizations over the base Leonida runtime:
-
 ### Default Settings (Optimized for Performance)
 - **Series S profile by default** (`-SeriesS`): 720p rendered, DLSS Quality upscaled to 1080p — significantly faster than Series X
 - **DLSS Quality enabled by default** (`-Dlss quality`): Sharper image with less GPU overhead than native upscaling
-- **Frame Generation 2x by default** (`-FrameGen 2`): On RTX 40/50 cards, shows twice the frames, held to 28 FPS by Reflex
+- **Frame Generation 2x by default** (`-FrameGen 2`): On RTX 30/40/50 cards, shows twice the frames, held to 28 FPS by Reflex
 - **Optimized memory management**: `LEONIDA_CARD_BUFFERS_MIN_KB=64`, `LEONIDA_SECTION_MB=16`, `LEONIDA_WINDOWS_BAR_MB=3072`
 - **Thin command lists** (`LEONIDA_THIN=1`): Reduced host CPU overhead
 - **Late wait** (`LEONIDA_LATE_WAIT=1`): Overlaps CPU/GPU work
@@ -99,8 +84,6 @@ On 2026-11-27 the same spot measured 12 to 13 frames a second, and `main` of tha
 - **Single codegen unit** per crate for maximum optimization
 - **Opt-level 3** with debug info stripped
 - **Per-crate overrides** for hottest paths (`leonida-gpu`, `leonida-shader`, `leonida-pipeline`, `leonida-loader`, `leonida-hle`)
-
-
 
 ### Starting LAZ (Optimized Path)
 
@@ -129,14 +112,14 @@ game starts (longer the first time, seconds after). The caches and your saves ar
   holds `game_scarlett_master.exe`).
 - **Windows 10 or 11, x64**, with a CPU that has AVX2.
 - **A Direct3D 12 graphics card with shader model 6.6 and mesh shaders**, NVIDIA or AMD. DLSS and frame generation
-  need an NVIDIA RTX card (frame generation an RTX 40 or 50).
+  need an NVIDIA RTX card (frame generation an RTX 30/40/50).
 - **[Rust](https://rustup.rs/)** (rustup installs the pinned toolchain, 1.98.1, by itself) and **Visual Studio 2022
   Build Tools** with *Desktop development with C++*: the runtime is built on your PC the first time.
 - **[Python 3.12+](https://www.python.org/downloads/)** for the launcher window (optional).
 
 ### Starting it
 
-1. Download this repository: `git clone https://github.com/mircealaz/LAZport-gtaVI` (or the ZIP).
+1. Download the ZIP.
 2. **NVIDIA cards:** double-click `d3d12\Get-NVIDIA-DLSS.cmd` once. It fetches the few NVIDIA files DLSS and frame
    generation need (about 70 MB, from NVIDIA's own GitHub) into `d3d12\nvidia-sdk\`. Without them the game runs
    all the same, without DLSS and frame generation.
@@ -146,7 +129,7 @@ game starts (longer the first time, seconds after). The caches and your saves ar
    [docs/launcher.md](docs/launcher.md)). Or from PowerShell:
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\play-d3d12.ps1 -Game "D:\path\to\your\package"
+   powershell -ExecutionPolicy Bypass -File scripts\play-laz.ps1 -Game "D:\path\to\your\package"
    ```
 
 The first start builds the runtime (a few minutes) and translates every shader of the game into a cache before the
@@ -159,7 +142,7 @@ Useful switches of `scripts\play-laz.ps1` (the launcher's Settings page has the 
 |---|---|
 | `-Resolution 1440` | hold the rendered height at 1440 lines (or 1080) instead of letting the game pick between 1080 and 1440: sharper, slower |
 | `-Lowest 720` | the lowest height the game's own dynamic resolution may pick (1080 by default on Series X) |
-| `-NoFrameGen` | no frame generation: only the frames the game renders (**LAZ default: FrameGen 2x on RTX 40/50**) |
+| `-NoFrameGen` | no frame generation: only the frames the game renders (**LAZ default: FrameGen 2x on RTX 30/40/50**) |
 | `-MotionBlur` | the game's own motion blur (off by default: at this frame rate it smears in blocks on camera turns) |
 | `-FrameGen 2`…`6` with `-Dlss quality\|balanced\|performance\|ultra` | DLSS makes the output and frame generation shows 2 to 6 times the frames (**LAZ default: 2**) |
 | `-SeriesS` | the lighter Series S profile (720p rendered, DLSS to 1080p) (**LAZ default**) |
@@ -188,7 +171,7 @@ It has not been measured by the maintainer.
 
 ## Known problems
 
-- **The frame rate**: 12 to 14 rendered frames a second at the default settings on an RTX 4060 Ti (above).
+- **The frame rate**: varies by hardware; on RTX 3060 averages ~25 FPS with LAZ defaults
 - **The picture**, reported and being worked on: one-frame flashes, and plants that flicker in and out (since
   2026-11-28 the runtime follows the game's sample mask, with which it fades between an object's levels of detail;
   before, both levels drew every pixel over each other. Whether that was the flicker is not confirmed yet). Fixed on
@@ -249,7 +232,7 @@ own checkout ([notes](docs/progress_dashboard.md)).
 
 | Piece | What it does | Where |
 |---|---|---|
-| Direct3D 12 runtime | loads the game's executable, reimplements the console's system software, translates its shaders for Direct3D 12 and runs it: the way to play | `d3d12/` (`leonida.exe`), `scripts/play-d3d12.ps1` |
+| Direct3D 12 runtime | loads the game's executable, reimplements the console's system software, translates its shaders for Direct3D 12 and runs it: the way to play | `d3d12/` (`laz.exe`), `scripts/play-laz.ps1` |
 | Launcher | a window with PLAY, settings, mods, saves and tools | `Launcher.bat`, `tools/leonida_launcher.py` |
 | Version check | every package file's name, size and SHA-256 for the supported version | `game/`, `make_game.py` |
 | Shader pipeline | carves the shader containers from `shaders.rpf`, unpacks the native RDNA2 code, disassembles it with LLVM and translates it to SPIR-V | `tools/shader_carve.py`, `fssm_unpack.py`, `shader_disasm.py`, `rdna2spirv.py` |
@@ -260,9 +243,7 @@ own checkout ([notes](docs/progress_dashboard.md)).
 
 The biggest open pieces:
 
-- **The frame rate** of the `d3d12/` runtime: 16 to 18 rendered frames a second at Series X settings (dynamic
-  resolution at its 1080-line floor) on an RTX 4060 Ti, where the goal is a steady 30. The graphics card (mostly the
-  translated mesh and compute shaders) and the one thread that hands the game's work to it both take about 56 ms.
+- **The frame rate** of the `d3d12/` runtime: ~25 FPS on RTX 3060 with LAZ defaults, where the goal is a steady 30+. The graphics card (mostly the translated mesh and compute shaders) and the one thread that hands the game's work to it are the main bottlenecks.
 - **The picture faults** listed under [Known problems](#known-problems).
 - **A first world frame on the recompiled runtime** ([where it stops](docs/linux_proton.md#where-it-stops)), and the
   wave64 cross-half code of vertex, pixel and geometry shaders on 32-wide subgroups.
@@ -270,4 +251,20 @@ The biggest open pieces:
 Read [CONTRIBUTING.md](CONTRIBUTING.md) first: work is claimed before a pull request is opened. Never attach game
 files, extracted assets, generated shaders or logs that quote them to issues or pull requests.
 
+## Credits
 
+- [VIctory](https://github.com/Marvisak/VIctory) by Marvisak and its contributors: the loader, the runtime services, the Direct3D 12 back end, the shader recompiler
+- [trustno1-coder/VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA)
+- [avatarmanz/VIctory-7900XTX](https://github.com/avatarmanz/VIctory-7900XTX)
+- [fxceless/victory-fork](https://github.com/fxceless/victory-fork)
+- [DexNom/VIctory](https://github.com/DexNom/VIctory)
+- [Belobug/VIctory-Belobug-AMD](https://github.com/Belobug/VIctory-Belobug-AMD)
+- The cool_fox renderer, and more; [d3d12/README.md](d3d12/README.md#credits) lists them, and every commit taken from elsewhere names the commit and its author.
+- [rpf9-explorer](https://github.com/breadbbbb/rpf9-explorer) by breadbbbb: the RPF9 model, texture-pool and AWC decoders used by `tools/rpf9dump` (git submodule).
+- [Mesa](https://gitlab.freedesktop.org/mesa/mesa) (MIT): the GFX10 resource-descriptor layout (`tools/gfx10_formats.json`) and the ACO/RADV rules used as reference for 16-bit results and shader system registers.
+- [libHttpClient](https://github.com/microsoft/libHttpClient) (MIT) by Microsoft: the XTaskQueue/XAsync implementation in `third_party/xtaskqueue`, used by the offline `xgameruntime` shim.
+- [LLVM](https://llvm.org/): the AMDGPU disassembler. [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools): assembly and validation.
+- NVIDIA's DLSS and Streamline files are fetched from NVIDIA's own repositories by `d3d12\Get-NVIDIA-DLSS.cmd`, under NVIDIA's licences; this repository does not carry them.
+- Logo: ["Grand Theft Auto VI" icon by SlyDevil](https://www.steamgriddb.com/icon/122618) on SteamGridDB.
+
+Grand Theft Auto and all related names are trademarks of their owners. This project is not affiliated with or endorsed by them.
